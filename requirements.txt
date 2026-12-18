@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart
+groq
+pydantic
+python-dotenv
+pymupdf
+streamlit
+edge-tts
+python-docx
