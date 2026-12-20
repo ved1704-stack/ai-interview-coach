@@ -30,13 +30,58 @@ def tokenize(text: str) -> List[str]:
     return [t.strip(".-") for t in _TOKEN.findall((text or "").lower()) if t not in _STOP and len(t.strip(".-")) > 1]
 
 
+def _engine() -> str:
+    """Which runtime executes the embedding model. Same model and weights either way:
+    - "torch":  sentence-transformers on PyTorch (local default; ~1-1.5 GB RAM)
+    - "onnx":   fastembed on ONNX Runtime with the official BAAI ONNX export (~300 MB RAM, used on 512 MB hosts)
+    - "auto":   torch if sentence-transformers is installed, else onnx.
+    Measured on the KB + 40 eval queries: cosine 1.0000 between engines, identical top-5 for every query."""
+    choice = settings.embed_engine
+    if choice in ("torch", "onnx"):
+        return choice
+    try:
+        import sentence_transformers  # noqa: F401
+        return "torch"
+    except ImportError:
+        return "onnx"
+
+
+class _OnnxEmbedder:
+    """Minimal adapter so the ONNX runtime looks like SentenceTransformer.encode()."""
+
+    def __init__(self, model_name: str):
+        from fastembed import TextEmbedding
+        from fastembed.common.model_description import ModelSource, PoolingType
+        if model_name != "BAAI/bge-small-en-v1.5":
+            raise ValueError(f"onnx engine is set up for BAAI/bge-small-en-v1.5, not {model_name}")
+        # fastembed's built-in entry for this model is a quantized copy; register the official full-precision export
+        name = "manthan/bge-small-en-v1.5-fp32"
+        try:
+            TextEmbedding.add_custom_model(model=name, pooling=PoolingType.CLS, normalization=True, dim=384,
+                                           sources=ModelSource(hf="BAAI/bge-small-en-v1.5"),
+                                           model_file="onnx/model.onnx")
+        except ValueError:
+            pass                                                 # already registered in this process
+        self.model = TextEmbedding(name, cache_dir=str(settings.models_dir), threads=settings.embed_threads)
+
+    def encode(self, texts, normalize_embeddings=True, batch_size=32, **_):
+        vecs = np.asarray(list(self.model.embed(list(texts), batch_size=batch_size)), dtype=np.float32)
+        if normalize_embeddings and len(vecs):
+            vecs /= np.linalg.norm(vecs, axis=1, keepdims=True)
+        return vecs
+
+
 def get_embedder():
     global _embedder
     with _model_lock:
         if _embedder is None:
-            from sentence_transformers import SentenceTransformer
-            log.info("loading embedding model %s", settings.embed_model)
-            _embedder = SentenceTransformer(settings.embed_model, device="cpu")
+            engine = _engine()
+            log.info("loading embedding model %s (engine: %s)", settings.embed_model, engine)
+            if engine == "onnx":
+                _embedder = _OnnxEmbedder(settings.embed_model)
+            else:
+                from sentence_transformers import SentenceTransformer
+                _embedder = SentenceTransformer(settings.embed_model, device="cpu")
     return _embedder
 
 

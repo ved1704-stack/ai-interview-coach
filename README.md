@@ -180,12 +180,27 @@ technical word is nearby. Remaining errors are dropped past-tense endings ("impr
 the synthetic voice. Moving the filler primer to the end of the prompt also keeps the leading "um", which the
 first prompt version dropped; filler metrics depend on it.
 
-## Deploy (Hugging Face Spaces)
+## Deploy (Render, free tier)
 
-`deploy/huggingface/` holds the two files a Docker Space needs. The Space's Dockerfile installs CPU-only PyTorch,
-downloads the embedding model at build time, then clones this GitHub repo, so pushing to GitHub and restarting
-the Space is all an update takes. Add `GROQ_API_KEY` as a Space secret. Free Spaces sleep after ~48 hours idle and
-the SQLite database resets on restart, so saved sessions don't persist there.
+`render.yaml` describes the service: build with `requirements-deploy.txt`, download the embedding model at build
+time (`python -m scripts.download_models`), start uvicorn on Render's `$PORT`. `GROQ_API_KEY` is set as a secret
+in the Render dashboard.
+
+Render's free tier has 512 MB of RAM, and PyTorch alone needs more than that. So on the server the same
+model (`BAAI/bge-small-en-v1.5`, the official full-precision ONNX export) runs on ONNX Runtime through
+`fastembed` (`EMBED_ENGINE=onnx`), and Chroma is skipped (the 135-entry KB is embedded in memory at startup).
+Locally nothing changes: `EMBED_ENGINE=auto` uses sentence-transformers when it is installed.
+
+| check | PyTorch (local) | ONNX (server) |
+|---|---|---|
+| cosine between the two engines' vectors (135 KB docs + 40 queries) | | 1.0000 |
+| same top-5 dense results, 40 eval queries | | 40/40 |
+| hybrid Recall@5 / MRR | 0.875 / 0.856 | 0.875 / 0.856 |
+| dense search time per query | 56 ms | 9 ms |
+| peak memory: startup + KB warm-up + one interview setup | | 333 MB |
+
+Free-tier trade-offs: the service sleeps after 15 minutes idle (the first visit then takes about a minute), and
+the SQLite database resets on every restart or redeploy, so saved sessions don't persist there.
 
 ## Limitations (honest)
 

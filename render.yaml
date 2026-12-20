@@ -1,0 +1,21 @@
+# Render Blueprint for MANTHAN (free web service, 512 MB RAM).
+# Render reads this when you create a "Blueprint" from the GitHub repo; the same values can be typed by hand
+# into a normal Web Service instead.
+services:
+  - type: web
+    name: manthan
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-deploy.txt && python -m scripts.download_models
+    startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.1"
+      - key: EMBED_ENGINE
+        value: onnx
+      - key: EMBED_THREADS
+        value: "1"
+      - key: GROQ_API_KEY
+        sync: false          # Render asks you for the value; it is stored as a secret, never in the repo

@@ -63,7 +63,7 @@ def _vectors_from_chroma(docs: List[Doc]) -> Optional[np.ndarray]:
         by_id = dict(zip(got["ids"], got["embeddings"]))
         return np.asarray([by_id[d.id] for d in docs], dtype=np.float32)
     except Exception as e:
-        log.warning("chroma unavailable (%s); embedding KB in memory", e)
+        log.info("chroma unavailable (%s); embedding KB in memory", e)
         return None
 
 

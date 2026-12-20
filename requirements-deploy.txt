@@ -1,5 +1,7 @@
-# Runtime dependencies only (what the live server needs). Evals and tests use requirements.txt.
-# torch is installed separately in the Dockerfile from the CPU-only index, to keep the image small.
+# Runtime dependencies for the hosted server (Render free tier, 512 MB RAM).
+# The embedding model (BAAI/bge-small-en-v1.5) runs on ONNX Runtime via fastembed instead of PyTorch,
+# and Chroma is skipped (the 135-entry KB is embedded in memory at startup). Local dev, evals and tests
+# use requirements.txt.
 fastapi>=0.115
 uvicorn>=0.30
 python-multipart
@@ -11,7 +13,6 @@ edge-tts>=6.1
 rapidfuzz>=3.9
 pymupdf>=1.24
 python-docx
-sentence-transformers>=3.0
-chromadb>=0.5
+fastembed>=0.5
 rank-bm25>=0.2.2
 numpy

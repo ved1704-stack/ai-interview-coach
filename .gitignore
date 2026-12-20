@@ -14,3 +14,6 @@ reports/_log_*
 dist/
 
 .claude/
+
+# ONNX embedding model cache (downloaded at build time on the server)
+data/models/

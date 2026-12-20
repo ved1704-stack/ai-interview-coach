@@ -34,6 +34,9 @@ class Settings:
 
     # --- RAG ---
     embed_model: str = os.getenv("EMBED_MODEL", "BAAI/bge-small-en-v1.5")
+    embed_engine: str = os.getenv("EMBED_ENGINE", "auto").strip().lower()   # auto | torch | onnx (see rag/hybrid.py)
+    embed_threads: int = int(os.getenv("EMBED_THREADS", "0")) or None        # ONNX threads; None = all cores
+    models_dir: Path = ROOT / "data" / "models"                                # ONNX model cache (downloaded at build)
     reranker_model: str = os.getenv("RERANKER_MODEL", "BAAI/bge-reranker-base")
     use_reranker: bool = _flag("USE_RERANKER", "0")
     kb_dir: Path = ROOT / "data" / "kb"
