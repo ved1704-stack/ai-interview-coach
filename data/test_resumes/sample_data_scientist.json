@@ -1,0 +1,11 @@
+{"resume": {"name": "Priya Sharma", "skills": ["Python", "SQL", "Pandas", "Scikit-learn", "XGBoost", "PyTorch", "Tableau", "A/B testing", "Docker"],
+ "projects": [
+  {"title": "Customer Churn Prediction", "tech": ["Python", "XGBoost", "Pandas", "SHAP"], "description": "Built a churn model for a telecom dataset with 50k customers; engineered usage and billing features; explained predictions with SHAP.", "claimed_impact": "improved recall by 18% over the logistic regression baseline"},
+  {"title": "Resume Q&A Chatbot", "tech": ["LangChain", "ChromaDB", "OpenAI API", "FastAPI"], "description": "RAG chatbot answering questions over PDF resumes using embeddings and vector search.", "claimed_impact": ""},
+  {"title": "Sales Dashboard", "tech": ["SQL", "Tableau"], "description": "Interactive dashboard for regional sales with weekly refresh.", "claimed_impact": "cut weekly reporting time from 6 hours to 30 minutes"}],
+ "experience": [{"role": "Data Analyst Intern", "company": "Finlytics", "duration": "6 months", "highlights": ["Wrote SQL pipelines over 20M transaction rows", "Built fraud-rule monitoring dashboard that reduced false alerts by 25%"]}],
+ "education": ["B.Tech Computer Science, 2025"], "inferred_role": "Data Scientist"},
+ "jd": {"is_job_description": true, "job_title": "Junior Data Scientist", "company": "ShopWave", "seniority": "junior",
+  "required_skills": ["Python", "SQL", "Machine Learning", "A/B testing", "Statistics"], "preferred_skills": ["Spark", "Airflow"],
+  "responsibilities": ["Build and evaluate predictive models for customer retention", "Design and analyze A/B experiments", "Communicate insights to product managers", "Deploy models with the ML platform team"],
+  "tools_and_technologies": ["Python", "SQL", "Spark", "Airflow", "AWS"], "domain": "e-commerce", "soft_skills": ["communication"], "experience_years": 1}}

@@ -2,3 +2,13 @@
 venv/
 __pycache__/
 *.pyc
+# runtime data (per-user sessions, caches, vector store)
+data/coach.db
+data/coach.db-*
+data/chroma/
+data/tts_cache/
+data/audio_samples/*.wav
+data/audio_samples/*.webm
+reports/_log_*
+.pytest_cache/
+dist/

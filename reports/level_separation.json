@@ -1,0 +1,100 @@
+{
+  "eval": "level_separation",
+  "ran_at": "2026-12-19 21:57",
+  "beginner": {
+    "questions": 5,
+    "rounds": [
+      "intro",
+      "fundamentals",
+      "fundamentals",
+      "project",
+      "behavioral"
+    ],
+    "followups_per_answer": 1,
+    "timer_s": null,
+    "hints": true,
+    "kb_difficulties": [
+      "beginner",
+      "beginner"
+    ],
+    "avg_question_words": 13.2,
+    "probing_questions": 0,
+    "claim_challenges": 0,
+    "gap_probes": 0,
+    "grounded_pct": 100,
+    "sample": [
+      "Can you share what attracted you to the Junior Data Scientist role at ShopWave?",
+      "What is a dictionary in Python and when would you choose it?",
+      "What does a p\u2011value tell you in an A/B test?",
+      "What was the main goal of your Customer Churn Prediction project and how did you measure success?",
+      "Tell me about a time you worked in a team to deliver something."
+    ]
+  },
+  "medium": {
+    "questions": 6,
+    "rounds": [
+      "intro",
+      "resume",
+      "resume",
+      "technical",
+      "technical",
+      "behavioral"
+    ],
+    "followups_per_answer": 1,
+    "timer_s": 180,
+    "hints": false,
+    "kb_difficulties": [
+      "medium",
+      "medium"
+    ],
+    "avg_question_words": 21.5,
+    "probing_questions": 4,
+    "claim_challenges": 0,
+    "gap_probes": 0,
+    "grounded_pct": 100,
+    "sample": [
+      "Can you briefly describe your journey into data science and what specifically attracts you to the Junior Data Scientist role at ShopWave?",
+      "In your Customer Churn Prediction project, why did you select XGBoost and SHAP for modeling and explanation, and how did those choices impact the recall improvement?",
+      "Walk me through the design of your Sales Dashboard: how did you structure the SQL queries and Tableau visualizations to reduce reporting time from six hours to thirty minutes?",
+      "When building the churn model, what trade\u2011offs did you consider between using a simple logistic regression versus XGBoost, and why was XGBoost preferred?",
+      "How would you design an A/B test for a new recommendation feature, ensuring statistical validity and practical significance?",
+      "Describe a project or task that failed. What did you learn?"
+    ]
+  },
+  "real": {
+    "questions": 8,
+    "rounds": [
+      "intro",
+      "claim",
+      "resume",
+      "technical",
+      "technical",
+      "gap",
+      "scenario",
+      "behavioral"
+    ],
+    "followups_per_answer": 2,
+    "timer_s": 120,
+    "hints": false,
+    "kb_difficulties": [
+      "medium",
+      "hard",
+      "medium"
+    ],
+    "avg_question_words": 19.0,
+    "probing_questions": 7,
+    "claim_challenges": 1,
+    "gap_probes": 1,
+    "grounded_pct": 100,
+    "sample": [
+      "Why ShopWave specifically, and what part of the Junior Data Scientist role excites you most?",
+      "You claim an 18% recall improvement in your churn project. What was the baseline recall, and how did you ensure the test set was representative?",
+      "In your churn model, why did you choose XGBoost over other algorithms, and what was your biggest feature engineering challenge?",
+      "How would you calculate the required sample size for an A/B test on a new checkout feature, and what assumptions are critical?",
+      "You wrote SQL pipelines over 20M rows. How would you optimize a slow query joining large tables, and what indexes would you consider?",
+      "The role requires Spark, which isn't on your resume. How would you approach learning it and applying it to a large-scale data pipeline?",
+      "How would you evaluate and improve a RAG pipeline that gives wrong answers?",
+      "Describe a project or task that failed. What did you learn?"
+    ]
+  }
+}

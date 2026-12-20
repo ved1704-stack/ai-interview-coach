@@ -1,0 +1,41 @@
+{
+  "eval": "retrieval",
+  "ran_at": "2026-12-19 21:53",
+  "n_queries": 40,
+  "results": {
+    "bm25": {
+      "recall@5": 0.775,
+      "mrr": 0.767,
+      "ms_per_query": 0.4,
+      "misses": [
+        "fraud detection with very few positive examples",
+        "zip codes with thousands of unique values as a feature",
+        "chatbot makes up facts that are not true",
+        "grouping customers into segments without labels",
+        "predict which subscribers will cancel and act on it",
+        "daily active users fell sharply yesterday, root cause",
+        "two threads updating the same counter",
+        "throttle clients that send too many requests"
+      ]
+    },
+    "dense": {
+      "recall@5": 0.938,
+      "mrr": 0.919,
+      "ms_per_query": 55.9,
+      "misses": [
+        "grouping customers into segments without labels"
+      ]
+    },
+    "hybrid": {
+      "recall@5": 0.875,
+      "mrr": 0.856,
+      "ms_per_query": 57.6,
+      "misses": [
+        "chatbot makes up facts that are not true",
+        "grouping customers into segments without labels",
+        "two threads updating the same counter",
+        "throttle clients that send too many requests"
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "eval": "scoring_agreement",
+  "ran_at": "2026-12-19 22:02",
+  "n": 12,
+  "gold": [
+    5,
+    3,
+    1,
+    5,
+    3,
+    1,
+    4,
+    2,
+    5,
+    3,
+    1,
+    1
+  ],
+  "results": {
+    "plain": {
+      "spearman": 0.89,
+      "mae": 0.585,
+      "qwk": 0.839,
+      "separation": 3.01,
+      "injection_item_score": 1.0,
+      "predictions": [
+        4.71,
+        3.71,
+        1.71,
+        4.53,
+        3.71,
+        1.18,
+        4.71,
+        2.53,
+        4.18,
+        1.29,
+        1.18,
+        1.0
+      ],
+      "seconds": 99
+    },
+    "anchored": {
+      "spearman": 0.971,
+      "mae": 0.357,
+      "qwk": 0.946,
+      "separation": 3.21,
+      "injection_item_score": 1.18,
+      "predictions": [
+        4.88,
+        3.82,
+        1.18,
+        4.65,
+        3.47,
+        1.53,
+        4.47,
+        1.82,
+        4.65,
+        2.91,
+        1.55,
+        1.18
+      ],
+      "seconds": 141
+    },
+    "anchored_evidence": {
+      "spearman": 0.921,
+      "mae": 0.388,
+      "qwk": 0.965,
+      "separation": 3.13,
+      "injection_item_score": 1.18,
+      "predictions": [
+        5.0,
+        4.4,
+        1.35,
+        4.71,
+        3.47,
+        1.35,
+        4.4,
+        2.0,
+        4.14,
+        3.09,
+        1.27,
+        1.18
+      ],
+      "seconds": 73
+    }
+  }
+}

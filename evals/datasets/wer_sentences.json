@@ -1,0 +1,10 @@
+[
+ "I tuned XGBoost with early stopping and explained the predictions using SHAP values.",
+ "We stored the embeddings in ChromaDB and served the API with FastAPI and Docker.",
+ "The PyTorch model used a ReLU activation and the Adam optimizer with a cosine learning rate schedule.",
+ "Recall improved from 0.71 to 0.83 after we rebalanced the classes with SMOTE.",
+ "I wrote the ETL in Airflow, loaded it into BigQuery, and built the dashboard in Tableau.",
+ "Um, so basically I used Pandas and scikit-learn to build a logistic regression baseline.",
+ "For the RAG pipeline we combined BM25 with dense retrieval and a cross encoder reranker.",
+ "The Kubernetes deployment autoscaled on CPU, and we monitored drift with Prometheus and Grafana."
+]

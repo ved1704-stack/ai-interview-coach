@@ -1,0 +1,87 @@
+{
+  "eval": "wer",
+  "ran_at": "2026-12-19 22:27",
+  "audio": "synthetic (edge-tts)",
+  "n": 8,
+  "results": {
+    "baseline": {
+      "wer": 0.0948,
+      "errors": [
+        {
+          "ref": "The PyTorch model used a ReLU activation and the Adam optimizer with a cosine learning rate schedule.",
+          "hyp": "The PyTorch model used a ReLU activation and the Atom Optimizer with a cosine learning rate schedule."
+        },
+        {
+          "ref": "Recall improved from 0.71 to 0.83 after we rebalanced the classes with SMOTE.",
+          "hyp": "Recall improve from 0.71 to 0.83 after we rebalanced the classes with SMOTE."
+        },
+        {
+          "ref": "I wrote the ETL in Airflow, loaded it into BigQuery, and built the dashboard in Tableau.",
+          "hyp": "I wrote the EEL in Airflow, loaded it into BigQuery, and built the dashboard in Tableau."
+        },
+        {
+          "ref": "Um, so basically I used Pandas and scikit-learn to build a logistic regression baseline.",
+          "hyp": "Um, so basically I use pandas and sick at learn to build a logistic regression baseline."
+        },
+        {
+          "ref": "For the RAG pipeline we combined BM25 with dense retrieval and a cross encoder reranker.",
+          "hyp": "For the RAG pipeline, we combine BM25 with dense retrieval and a cross-encoder re-ranker."
+        },
+        {
+          "ref": "The Kubernetes deployment autoscaled on CPU, and we monitored drift with Prometheus and Grafana.",
+          "hyp": "The Kubernetes deployment auto-scaled on CPU, and we monitor drift with Prometheus and Grafana."
+        }
+      ]
+    },
+    "+ glossary prompt": {
+      "wer": 0.0862,
+      "errors": [
+        {
+          "ref": "The PyTorch model used a ReLU activation and the Adam optimizer with a cosine learning rate schedule.",
+          "hyp": "The PyTorch model used a ReLU activation and the Atom Optimizer with a Cosign Learning Rate Schedule."
+        },
+        {
+          "ref": "Recall improved from 0.71 to 0.83 after we rebalanced the classes with SMOTE.",
+          "hyp": "Recall improve from 0.71 to 0.83 after we rebalanced the classes with SMOTE."
+        },
+        {
+          "ref": "I wrote the ETL in Airflow, loaded it into BigQuery, and built the dashboard in Tableau.",
+          "hyp": "I wrote the EEL in Airflow, loaded it into BigQuery, and built the dashboard in Tableau."
+        },
+        {
+          "ref": "Um, so basically I used Pandas and scikit-learn to build a logistic regression baseline.",
+          "hyp": "um, so, basically, I use Pandas and SickItLearn to build a logistic regression baseline."
+        },
+        {
+          "ref": "For the RAG pipeline we combined BM25 with dense retrieval and a cross encoder reranker.",
+          "hyp": "For the RAG pipeline, we combine BM25 with dense retrieval and a cross-encoder re-ranker."
+        },
+        {
+          "ref": "The Kubernetes deployment autoscaled on CPU, and we monitored drift with Prometheus and Grafana.",
+          "hyp": "The Kubernetes deployment auto-scaled on CPU, and we monitor drift with Prometheus and Grafana."
+        }
+      ]
+    },
+    "+ prompt + term correction": {
+      "wer": 0.0517,
+      "errors": [
+        {
+          "ref": "Recall improved from 0.71 to 0.83 after we rebalanced the classes with SMOTE.",
+          "hyp": "Recall improve from 0.71 to 0.83 after we rebalanced the classes with SMOTE."
+        },
+        {
+          "ref": "Um, so basically I used Pandas and scikit-learn to build a logistic regression baseline.",
+          "hyp": "um, so, basically, I use Pandas and scikit-learn to build a logistic regression baseline."
+        },
+        {
+          "ref": "For the RAG pipeline we combined BM25 with dense retrieval and a cross encoder reranker.",
+          "hyp": "For the RAG pipeline, we combine BM25 with dense retrieval and a cross-encoder reranker."
+        },
+        {
+          "ref": "The Kubernetes deployment autoscaled on CPU, and we monitored drift with Prometheus and Grafana.",
+          "hyp": "The Kubernetes deployment auto-scaled on CPU, and we monitor drift with Prometheus and Grafana."
+        }
+      ]
+    }
+  }
+}

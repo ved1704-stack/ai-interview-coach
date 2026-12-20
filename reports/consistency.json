@@ -1,0 +1,48 @@
+{
+  "eval": "consistency",
+  "ran_at": "2026-12-19 22:03",
+  "runs": 3,
+  "items": [
+    {
+      "question": "What are precision and recall, and when would you prefer one over the other?",
+      "gold": 5,
+      "scores": [
+        5.0,
+        5.0,
+        5.0
+      ],
+      "stdev": 0.0
+    },
+    {
+      "question": "What are precision and recall, and when would you prefer one over the other?",
+      "gold": 3,
+      "scores": [
+        4.43,
+        3.25,
+        4.4
+      ],
+      "stdev": 0.5493228154332892
+    },
+    {
+      "question": "What is data leakage? Give two realistic ways it sneaks into a project and how you would prevent it.",
+      "gold": 3,
+      "scores": [
+        3.0,
+        3.35,
+        3.4
+      ],
+      "stdev": 0.17795130420052185
+    },
+    {
+      "question": "Tell me about a time you took ownership of a problem nobody asked you to solve.",
+      "gold": 3,
+      "scores": [
+        3.45,
+        3.18,
+        3.18
+      ],
+      "stdev": 0.12727922061357858
+    }
+  ],
+  "mean_stdev": 0.2136383350618474
+}

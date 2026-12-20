@@ -1,0 +1,94 @@
+{
+  "eval": "latency_cost",
+  "ran_at": "2026-12-19 21:53",
+  "all server turns": {
+    "n": 10,
+    "p50": 1.0,
+    "p95": 1.65,
+    "max": 1.65
+  },
+  "server: followup": {
+    "n": 3,
+    "p50": 1.44,
+    "p95": 1.48,
+    "max": 1.48
+  },
+  "server: next": {
+    "n": 5,
+    "p50": 0.86,
+    "p95": 1.65,
+    "max": 1.65
+  },
+  "server: redirect": {
+    "n": 2,
+    "p50": 1.0,
+    "p95": 1.32,
+    "max": 1.32
+  },
+  "voice-to-voice (browser)": {
+    "n": 5,
+    "p50": 1.02,
+    "p95": 1.7,
+    "max": 1.7
+  },
+  "llm_usage": [
+    {
+      "purpose": "score",
+      "model": "openai/gpt-oss-120b",
+      "pt": 8575,
+      "ct": 3649,
+      "cost": 0.0034756499999999994,
+      "n": 6,
+      "s": 1.344
+    },
+    {
+      "purpose": "turn",
+      "model": "openai/gpt-oss-20b",
+      "pt": 14596,
+      "ct": 2847,
+      "cost": 0.0019487999999999999,
+      "n": 13,
+      "s": 0.7485384615384615
+    },
+    {
+      "purpose": "score",
+      "model": "qwen/qwen3.8-27b",
+      "pt": 2682,
+      "ct": 1440,
+      "cost": 0.0016273799999999999,
+      "n": 2,
+      "s": 1.6235
+    },
+    {
+      "purpose": "plan",
+      "model": "openai/gpt-oss-120b",
+      "pt": 6762,
+      "ct": 869,
+      "cost": 0.0015356999999999999,
+      "n": 2,
+      "s": 1.4275
+    },
+    {
+      "purpose": "report",
+      "model": "openai/gpt-oss-120b",
+      "pt": 2850,
+      "ct": 890,
+      "cost": 0.0009615,
+      "n": 2,
+      "s": 1.202
+    },
+    {
+      "purpose": "turn",
+      "model": "qwen/qwen3.8-27b",
+      "pt": 740,
+      "ct": 52,
+      "cost": 0.00024528,
+      "n": 1,
+      "s": 0.379
+    }
+  ],
+  "cost_per_completed_session": {
+    "n": 2,
+    "mean_usd": 0.0049
+  }
+}

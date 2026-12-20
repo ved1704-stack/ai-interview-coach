@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rehearsal · AI Interview Coach</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%230b1736'/><circle cx='32' cy='32' r='14' fill='none' stroke='%234d8dff' stroke-width='5'/><circle cx='32' cy='32' r='4' fill='%23f4c76b'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#/dashboard" aria-label="Rehearsal home">
+      <span class="brand-mark"><i></i></span>
+      <span class="brand-name">Rehearsal</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#/dashboard" data-route="dashboard">Dashboard</a>
+      <a href="#/new" data-route="new">New interview</a>
+      <a href="#/history" data-route="history">History</a>
+    </nav>
+    <div class="nav-user" id="navUser"></div>
+  </header>
+
+  <main id="app" class="app"></main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
