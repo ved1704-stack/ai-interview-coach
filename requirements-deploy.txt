@@ -1,0 +1,17 @@
+# Runtime dependencies only (what the live server needs). Evals and tests use requirements.txt.
+# torch is installed separately in the Dockerfile from the CPU-only index, to keep the image small.
+fastapi>=0.115
+uvicorn>=0.30
+python-multipart
+pydantic>=2.7
+python-dotenv
+bcrypt>=4.1
+groq>=0.11
+edge-tts>=6.1
+rapidfuzz>=3.9
+pymupdf>=1.24
+python-docx
+sentence-transformers>=3.0
+chromadb>=0.5
+rank-bm25>=0.2.2
+numpy

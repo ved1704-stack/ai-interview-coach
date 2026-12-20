@@ -180,6 +180,13 @@ technical word is nearby. Remaining errors are dropped past-tense endings ("impr
 the synthetic voice. Moving the filler primer to the end of the prompt also keeps the leading "um", which the
 first prompt version dropped; filler metrics depend on it.
 
+## Deploy (Hugging Face Spaces)
+
+`deploy/huggingface/` holds the two files a Docker Space needs. The Space's Dockerfile installs CPU-only PyTorch,
+downloads the embedding model at build time, then clones this GitHub repo, so pushing to GitHub and restarting
+the Space is all an update takes. Add `GROQ_API_KEY` as a Space secret. Free Spaces sleep after ~48 hours idle and
+the SQLite database resets on restart, so saved sessions don't persist there.
+
 ## Limitations (honest)
 
 - Scores come from an LLM rubric. The gold set in `evals/datasets/gold_scores.json` was written by the author, so
