@@ -12,3 +12,5 @@ data/audio_samples/*.webm
 reports/_log_*
 .pytest_cache/
 dist/
+
+.claude/
