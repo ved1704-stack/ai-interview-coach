@@ -1,4 +1,4 @@
-# Rehearsal · AI Interview Coach
+# MANTHAN · AI Interview Coach
 
 A voice-first mock interview platform. Upload your resume and a job description, pick a level
 (**Beginner**, **Medium** or **Real**), and a named interviewer runs a spoken interview grounded in *your*

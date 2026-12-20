@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Rehearsal · AI Interview Coach — deep-navy theme
+   MANTHAN · AI Interview Coach — deep-navy theme
    Display: Fraunces (variable serif) · UI: Plus Jakarta Sans · Numbers: JetBrains Mono
    ========================================================================== */
 :root {
@@ -74,7 +74,7 @@ a:hover { color: #fff; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); }
 .brand-mark { width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid var(--accent); display: grid; place-items: center; box-shadow: 0 0 18px var(--accent-glow); }
 .brand-mark i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
-.brand-name { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.brand-name { font-family: var(--font-display); font-size: 21px; font-weight: 600; letter-spacing: 0.08em; }
 .nav-links { display: flex; gap: 6px; margin-left: 12px; }
 .nav-links a { color: var(--text-2); padding: 8px 14px; border-radius: 999px; font-weight: 500; font-size: 14px; }
 .nav-links a.active, .nav-links a:hover { color: #fff; background: rgba(77, 141, 255, 0.14); }

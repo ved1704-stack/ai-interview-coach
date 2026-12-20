@@ -1,4 +1,4 @@
-/* Rehearsal · AI Interview Coach — single-page app (no build step).
+/* MANTHAN · AI Interview Coach — single-page app (no build step).
    Routes: #/welcome  #/dashboard  #/new  #/interview/:id  #/report/:id  #/history */
 "use strict";
 
@@ -38,12 +38,12 @@ const QUOTES = [
   ["Confidence is not 'they will like me'. It is 'I'll be fine if they don't'.", "Christina Grimmie"],
   ["Success is where preparation and opportunity meet.", "Bobby Unser"],
   ["It always seems impossible until it's done.", "Nelson Mandela"],
-  ["Every rep you do here is one less surprise in the real room.", "Rehearsal"],
+  ["Every rep you do here is one less surprise in the real room.", "MANTHAN"],
   ["Don't wish it were easier. Wish you were better.", "Jim Rohn"],
-  ["Nerves mean you care. Preparation means you're ready.", "Rehearsal"],
+  ["Nerves mean you care. Preparation means you're ready.", "MANTHAN"],
   ["Small progress is still progress.", "Unknown"],
   ["You don't have to be great to start, but you have to start to be great.", "Zig Ziglar"],
-  ["Speak so they remember the example, not the adjective.", "Rehearsal"],
+  ["Speak so they remember the example, not the adjective.", "MANTHAN"],
 ];
 const randomQuote = () => QUOTES[Math.floor(Math.random() * QUOTES.length)];
 
@@ -126,7 +126,7 @@ function renderWelcome() {
   app().innerHTML = `
   <section class="landing fade-in">
     <div>
-      <div class="eyebrow">AI interview coach · voice first</div>
+      <div class="eyebrow">MANTHAN · AI interview coach · voice first</div>
       <h1 style="margin-top:14px">Rehearse the interview<br/>before it's <em>real</em>.</h1>
       <p class="sub">Upload your resume and the job description. A voice interviewer asks questions grounded in both,
       follows up like a real panel, and hands you an evidence-backed scorecard with exactly what to fix.</p>
@@ -1003,7 +1003,7 @@ async function renderDashboard() {
   const q = randomQuote();
   const name = store.user ? store.user.display_name : "";
   if (!hist.length) {
-    app().innerHTML = `<div class="page-head fade-in"><div><div class="eyebrow">Welcome${name ? ", " + esc(name) : ""}</div><h1>Your first <em>rehearsal</em> starts here.</h1>
+    app().innerHTML = `<div class="page-head fade-in"><div><div class="eyebrow">Welcome${name ? ", " + esc(name) : ""}</div><h1>Your first <em>mock interview</em> starts here.</h1>
       <p class="welcome-quote" style="margin-top:14px">“${esc(q[0])}” <span class="note">— ${esc(q[1])}</span></p></div></div>
       <section class="card empty fade-in"><h2>No interviews yet</h2><p class="muted">Take one interview and this page fills with your scores, growth charts and a personal practice plan.</p>
       <a class="btn lg gold" href="#/new">Start your first interview ${ICONS.arrow}</a></section>`;
